@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Flask specific
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node / front-end (if any)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Output files
+*.pdf
+*.exe
+*.dll
+
+# Images or large assets you don’t want to track
+# static/images/

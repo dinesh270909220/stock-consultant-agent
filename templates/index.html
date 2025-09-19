@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stock Consultant</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js">
+<style>
+/* ===================== Body & Background ===================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("https://wallpapers.com/images/featured/trading-m7yae6ufhtoxfw9f.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* ===================== Sticky Header ===================== */
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+    z-index: 999;
+}
+
+/* ===================== Search Bar ===================== */
+input[type="text"] {
+    width: 70%;
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.4);
+    font-size: 16px;
+    background-color: rgba(0,0,0,0.5);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+input[type="text"]:focus {
+    background-color: rgba(0,0,0,0.7);
+    outline: none;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+button {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #ff9800;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e68900;
+    transform: scale(1.05);
+}
+
+/* ===================== Main Container ===================== */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* ===================== Side Stock Graphs ===================== */
+.side-graph {
+    flex: 1 1 200px;
+    background: rgba(0,0,0,0.5);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.side-graph canvas {
+    max-width: 100%;
+}
+
+/* ===================== Main Content ===================== */
+.main-content {
+    flex: 2 1 600px;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* ===================== Results ===================== */
+.results {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.results h2 { color: #ffdd57; }
+.badge {
+    padding: 5px 10px;
+    border-radius: 12px;
+    color: black;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.high { background: #ff4d4d; }
+.medium { background: #ffe680; }
+.low { background: #b3ffb3; }
+
+/* ===================== Middle Stock Info ===================== */
+.middle-stock-card {
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.middle-stock-card h3 { color: #ffdd57; }
+.middle-stock-card ul { list-style-type: disc; margin-left: 20px; line-height: 1.6; }
+
+/* ===================== Market Insights ===================== */
+.inline-info {
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.inline-info h3 { color: #ffdd57; }
+.inline-info ul { list-style-type: disc; margin-left: 20px; }
+
+/* ===================== Footer ===================== */
+footer {
+    margin-top: 50px;
+    font-size: 14px;
+    color: #b3e5fc;
+}
+
+/* ===================== Animations ===================== */
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+/* ===================== Responsive ===================== */
+@media (max-width: 1000px) {
+    .container { flex-direction: column; align-items: center; }
+    .main-content, .side-graph { width: 90%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <form method="POST">
+      <input type="text" name="ticker" placeholder="Enter stock ticker or company (e.g., TCS or Infosys)">
+      <button type="submit">Get Advice</button>
+  </form>
+</header>
+
+<div class="container">
+    <!-- Left Stock Graph -->
+    <div class="side-graph">
+        <h3>Stock Graph 1</h3>
+        <canvas id="graph1"></canvas>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        {% if advice %}
+        <div class="results">
+            <h2>{{ advice.Company }} ({{ advice.Ticker }}) 
+                <span class="badge {{ advice.Risk | lower }}">{{ advice.Risk }}</span>
+            </h2>
+            <p><strong>Price:</strong> {{ advice.Price }}</p>
+            <p><strong>Advice:</strong> {{ advice.Advice }}</p>
+            <a href="/download/{{ advice.Ticker }}">
+                <button>Download PDF</button>
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Middle Stock Info -->
+        <div class="middle-stock-card">
+            <h3>Trending Stocks</h3>
+            <ul>
+                <li>TCS: ₹3600.5 (IT sector)</li>
+                <li>Reliance: ₹2600.1 (Energy sector)</li>
+                <li>Bajaj Finance: ₹7500.0 (Finance sector)</li>
+                <li>Maruti Suzuki: ₹7800.0 (Automobile sector)</li>
+                <li>HDFC Bank: ₹1600.8 (Finance sector)</li>
+            </ul>
+        </div>
+
+        <!-- Market Insights -->
+        <div class="inline-info">
+            <h3>Market Insights:</h3>
+            <ul>
+                <li>Top Gainers Today: TCS, Reliance, Bajaj Finance</li>
+                <li>Top Losers Today: ONGC, Coal India, Idea</li>
+                <li>Sector Highlights: IT and FMCG sectors performing well</li>
+                <li>Market Trends: Nifty & Sensex showing moderate growth</li>
+                <li>Investment Tip: Diversify across IT, Finance, and FMCG for stability</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right Stock Graphs -->
+    <div class="side-graph">
+        <h3>Stock Graph 2</h3>
+        <canvas id="graph2"></canvas>
+        <h3>Stock Graph 3</h3>
+        <canvas id="graph3"></canvas>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Stock Consultant | Disclaimer: Advice is for educational purposes only.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Sample charts data
+const graphData = {
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    datasets: [{
+        label: 'Price Trend',
+        data: [100, 105, 102, 108, 110],
+        borderColor: 'rgba(255, 220, 87, 1)',
+        backgroundColor: 'rgba(255, 220, 87, 0.2)',
+        tension: 0.4
+    }]
+};
+
+new Chart(document.getElementById('graph1'), { type: 'line', data: graphData });
+new Chart(document.getElementById('graph2'), { type: 'line', data: graphData });
+new Chart(document.getElementById('graph3'), { type: 'line', data: graphData });
+</script>
+</body>
+</html>

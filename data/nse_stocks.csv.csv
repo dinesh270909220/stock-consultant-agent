@@ -1,0 +1,54 @@
+Ticker,Company Name,Sector,Price,Risk
+TCS,Tata Consultancy Services,IT,3600.5,Medium
+INFY,Infosys,IT,1500.3,Low
+TECHM,Tech Mahindra,IT,1150.0,Low
+WIPRO,Wipro,IT,450.0,Low
+HCL,HCL Technologies,IT,1200.0,Medium
+RELI,Reliance Industries,Energy,2600.1,High
+ONGC,ONGC,Energy,150.2,High
+ADANIP,Adani Power,Energy,350.5,High
+BPCL,Bharat Petroleum,Energy,420.0,Medium
+IOCL,Indian Oil Corporation,Energy,120.0,Medium
+HDFCB,HDFC Bank,Finance,1600.8,Medium
+ICIC,ICICI Bank,Finance,850.5,Medium
+KOTAK,Kotak Mahindra Bank,Finance,1900.0,Low
+AXIS,Axis Bank,Finance,850.0,Medium
+SBIN,State Bank of India,Finance,600.0,High
+LT,Larsen & Toubro,Engineering,2500.7,High
+JSW,JSW Steel,Metals,750.0,High
+TATASTEEL,Tata Steel,Metals,1200.0,High
+HINDALCO,Hindalco Industries,Metals,500.0,Medium
+BAJAJ,Bajaj Auto,Automobile,4200.0,Medium
+MARUTI,Maruti Suzuki,Automobile,7800.0,Low
+HEROMOTO,Hero MotoCorp,Automobile,3200.0,Medium
+TVSMOTOR,TVS Motor,Automobile,850.0,Medium
+HINDUNIL,Hindustan Unilever,FMCG,2800.0,Low
+ITC,ITC,FMCG,420.0,Low
+NESTLE,Nestle India,FMCG,18000.0,Low
+BHARTI,Bharti Airtel,Telecom,720.0,Medium
+IDEA,Vi India,Telecom,12.0,High
+SUNPHARMA,Sun Pharma,Pharma,850.0,Medium
+CIPLA,Cipla,Pharma,1000.0,Medium
+DRREDDY,Dr. Reddy's Labs,Pharma,5000.0,High
+DIVISLAB,Divi's Laboratories,Pharma,3500.0,Low
+TITAN,Titan Company,Consumer Goods,2600.0,Low
+DLF,DLF,Real Estate,430.0,High
+GODREJCP,Godrej Consumer Products,FMCG,950.0,Low
+TECHNO,Techno Industries,IT,250.0,Medium
+BAJFINANCE,Bajaj Finance,Finance,7500.0,Medium
+MUTHOOT,Muthoot Finance,Finance,1500.0,High
+VEDL,Vedanta,Metals,340.0,High
+COALINDIA,Coal India,Energy,200.0,Medium
+RECLTD,REC Ltd,Finance,180.0,Medium
+SBILIFE,SBI Life Insurance,Finance,1200.0,Low
+ICICIGI,ICICI General Insurance,Finance,1500.0,Medium
+HAVELLS,Havells India,Engineering,1200.0,Medium
+ESCORTS,Escorts Ltd,Automobile,1600.0,Medium
+UPL,UPL Ltd,Agro Chemicals,720.0,High
+M&M,Mahindra & Mahindra,Automobile,1400.0,Medium
+BANDHAN,Bandhan Bank,Finance,320.0,High
+APOLLOHOSP,Apollo Hospitals,Healthcare,4500.0,Medium
+CROMPTON,Crompton Greaves,Engineering,550.0,Low
+PETRONET,Petronet LNG,Energy,280.0,Medium
+SBICARD,SBI Cards,Finance,1100.0,Low
+DLINK,D-Link India,IT,80.0,High

@@ -1,0 +1,172 @@
+/* ===================== Body & Background ===================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: 
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("https://images.unsplash.com/photo-1616512041803-3e3f85b4b57c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8c3RvY2slMjBiYXJ8fHx8fHwxNjk1MTcxNjQx&ixlib=rb-4.0.3&q=80&w=1080") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    margin: 0;
+    padding: 0;
+    animation: fadeIn 1.2s ease-in-out;
+    text-align: center;
+}
+
+/* ===================== Main Container ===================== */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: rgba(0, 0, 0, 0.5); /* semi-transparent dark container */
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.5);
+}
+
+/* ===================== Headers & Paragraphs ===================== */
+h1 { color: #ffdd57; margin-bottom: 10px; }
+p { margin-bottom: 20px; }
+form { margin-bottom: 20px; }
+
+/* ===================== Search Input (Pill & Transparent) ===================== */
+input[type="text"] {
+    width: 70%;
+    padding: 12px 25px;          
+    border-radius: 50px;          
+    border: 1px solid rgba(255,255,255,0.4);
+    font-size: 16px;
+    background-color: rgba(0,0,0,0.5);  
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    -webkit-appearance: none;
+    appearance: none;
+    transition: 0.3s;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input[type="text"]:focus {
+    background-color: rgba(0,0,0,0.7); 
+    outline: none;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* ===================== Button (Rounded) ===================== */
+button {
+    padding: 12px 25px;
+    margin: 5px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: #ff9800; 
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e68900;
+    transform: scale(1.05);
+}
+
+/* ===================== Results Table ===================== */
+.results {
+    margin-top: 25px;
+    animation: slideUp 1s ease;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgb(12, 12, 12);
+    color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th { background: #333; }
+
+tr.high { background: #ff9999; }
+tr.medium { background: #ffe680; }
+tr.low { background: #b3ffb3; color: black; }
+tr.invalid { background: #ff4d4d; color: white; }
+
+/* ===================== Download Button ===================== */
+.download-btn {
+    background: #4caf50;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.download-btn:hover { 
+    background: #45a049; 
+    transform: scale(1.05);
+}
+
+/* ===================== Middle Stock Info Card ===================== */
+.middle-stock-card {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px auto;
+    text-align: left;
+    max-width: 800px;
+}
+
+.middle-stock-card h3 { color: #ffdd57; margin-top: 0; }
+.middle-stock-card ul { list-style-type: disc; margin-left: 20px; line-height: 1.6; }
+
+/* ===================== Inline Stock Info ===================== */
+.inline-info {
+    margin-top: 25px;
+    text-align: left;
+    display: inline-block;
+    line-height: 1.6;
+}
+
+.inline-info h3 { color: #ffdd57; margin-bottom: 5px; }
+.inline-info ul { list-style-type: disc; margin-left: 20px; }
+
+/* ===================== Stock Images on the Side ===================== */
+.stock-images {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stock-images img {
+    width: 80px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+
+.stock-images img:hover {
+    transform: scale(1.1);
+}
+
+/* ===================== Animations ===================== */
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+@keyframes slideUp { from {transform: translateY(30px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+
+/* ===================== Responsive ===================== */
+@media (max-width: 600px) {
+    input[type="text"], button, .download-btn { width: 90%; margin: 8px 0; }
+    .container { padding: 15px; margin: 20px auto; }
+    .middle-stock-card, .inline-info { width: 90%; padding: 15px; }
+    .stock-images { display: none; }
+}
