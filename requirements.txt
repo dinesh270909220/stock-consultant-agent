@@ -1,0 +1,6 @@
+Flask
+requests
+pandas
+fpdf2
+gunicorn
+python-dotenv
